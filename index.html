@@ -246,6 +246,7 @@
           <option value="Salud">Salud</option>
           <option value="Belleza">Belleza</option>
           <option value="Tiendas">Tiendas</option>
+          <option value="Tiendas y abarrotes">Tiendas y abarrotes</option>
           <option value="Otra">Otra</option>
         </select>
       </div>
@@ -278,6 +279,15 @@
         <label for="reg-horario">Horario</label>
         <input type="text" id="reg-horario" name="horario" maxlength="60" placeholder="Ej.: Lunes a sábado 8:00 a. m. – 5:00 p. m." />
         <span class="hint"><span class="count" data-count-for="reg-horario">0</span>/60 caracteres</span>
+      </div>
+
+      <div class="field">
+        <label for="reg-delivery">¿Haces entregas a domicilio (delivery)? <span class="req" aria-hidden="true">*</span></label>
+        <select id="reg-delivery" name="delivery" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Sí">Sí</option>
+          <option value="No">No</option>
+        </select>
       </div>
 
       <div class="field">
@@ -567,6 +577,8 @@ render();
     var descripcion = document.getElementById("reg-descripcion").value.trim().slice(0, 150);
     var direccion = document.getElementById("reg-direccion").value.trim().slice(0, 80);
     var horario = document.getElementById("reg-horario").value.trim().slice(0, 60);
+    var deliveryEl = document.getElementById("reg-delivery");
+    var delivery = deliveryEl ? deliveryEl.value : "";
     var fotoInput = document.getElementById("reg-foto");
     var fotoFile = (fotoInput.files && fotoInput.files.length) ? fotoInput.files[0] : null;
 
@@ -575,8 +587,8 @@ render();
       errMsg.hidden = false;
       return;
     }
-    if(!nombre || !whatsapp || !categoria){
-      errMsg.textContent = "Faltan datos obligatorios: nombre del negocio, categoría y WhatsApp.";
+    if(!nombre || !whatsapp || !categoria || !delivery){
+      errMsg.textContent = "Faltan datos obligatorios: nombre del negocio, categoría, WhatsApp y si haces entregas a domicilio.";
       errMsg.hidden = false;
       return;
     }
@@ -591,7 +603,8 @@ render();
       fotoErr.hidden = false;
       return;
     }
-    var descripcionFinal = isUpdate ? ("[ACTUALIZACIÓN] " + descripcion).trim() : descripcion;
+    var deliveryTag = "[Delivery: " + delivery + "] ";
+    var descripcionFinal = ((isUpdate ? "[ACTUALIZACIÓN] " : "") + deliveryTag + descripcion).trim();
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando…";
