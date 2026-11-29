@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://directorio-bosques-de-la-paz.vercel.app/sitemap.xml
