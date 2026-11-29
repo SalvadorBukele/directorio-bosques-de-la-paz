@@ -95,7 +95,13 @@
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card-media{position:relative;aspect-ratio:16/9;background:var(--surface-2)}
   .card-media img{width:100%;height:100%;object-fit:cover;display:block}
-  .photo-note{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
+  .photo-claim{position:absolute;left:10px;bottom:10px;min-height:32px;background:rgba(10,18,12,.82);color:#fff;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);cursor:pointer;backdrop-filter:blur(4px);line-height:1.2;text-align:left}
+  .photo-claim:hover{background:var(--accent);border-color:var(--accent)}
+  .photo-claim:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .card-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+  .card-title-row h3{margin:0}
+  .verified{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;line-height:1;padding:5px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
+  .verified svg{flex-shrink:0}
   .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tag{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text)}
@@ -125,6 +131,19 @@
   .register-fab:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:3px}
   @media (prefers-color-scheme: dark){ .register-fab{color:#0e1510} }
   @media (max-width:560px){ .register-fab{left:16px;right:16px;justify-content:center} }
+  /* Botón volver arriba */
+  .to-top{position:fixed;right:16px;bottom:86px;z-index:59;width:52px;height:52px;min-height:52px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--accent-text);cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center}
+  .to-top:hover{background:var(--accent-soft)}
+  .to-top:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){ .to-top{transition:none} }
+  /* Opción sin WhatsApp en el formulario */
+  .check-row{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer}
+  .check-row input[type="checkbox"]{width:22px;height:22px;min-height:22px;flex-shrink:0;margin:1px 0 0;accent-color:var(--accent)}
+  .check-row span{font-size:14.5px;font-weight:700;line-height:1.4}
+  .field input[type="tel"]:disabled{opacity:.5;background:var(--surface-2)}
+  .mail-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--accent-text);font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:var(--shadow)}
+  .mail-btn:hover{background:var(--accent-soft)}
+  .mail-btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:2px}
   /* Vista de registro */
   .signup-overlay{position:fixed;inset:0;z-index:70;background:rgba(10,18,12,.58);display:flex;align-items:flex-end;justify-content:center;padding:0}
   .signup-overlay[hidden]{display:none}
@@ -200,9 +219,14 @@
 
   <footer>
     <p><strong>Directorio de Negocios — Bosques de la Paz</strong><br>Ilopango, El Salvador · Hecho para la colonia</p>
-    <p>Las fotos son ilustrativas de cada tipo de negocio.<br>Horarios y domicilios según cada negocio.</p>
+    <p>¿Es tu negocio? Toca «Reclámalo» en tu foto para corregir tus datos y subir tu foto real.<br>Horarios y domicilios según cada negocio.</p>
+    <p><a class="mail-btn" href="mailto:maskottawa@gmail.com?subject=Directorio%20Bosques%20de%20la%20Paz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escríbenos por correo</a></p>
   </footer>
 </main>
+
+<button type="button" class="to-top" id="toTop" aria-label="Volver arriba" title="Volver arriba">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <button type="button" class="register-fab" id="openSignup" aria-haspopup="dialog">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -258,9 +282,13 @@
       </div>
 
       <div class="field">
-        <label for="reg-whatsapp">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-        <input type="tel" id="reg-whatsapp" name="whatsapp" required autocomplete="tel" inputmode="numeric" maxlength="11" placeholder="Ej.: 77777777" />
-        <span class="hint">Solo números, de 8 a 11 dígitos (puedes incluir el 503). Es el número donde tus clientes te pedirán por WhatsApp.</span>
+        <label for="reg-whatsapp">WhatsApp</label>
+        <input type="tel" id="reg-whatsapp" name="whatsapp" autocomplete="tel" inputmode="numeric" maxlength="11" placeholder="Ej.: 77777777" />
+        <span class="hint">Solo números, de 8 a 11 dígitos (puedes incluir el 503). Es el número donde tus clientes te pedirán por WhatsApp. Si no tienes WhatsApp, marca la opción de abajo y tu ficha mostrará solo tu dirección, sin botón de WhatsApp.</span>
+        <label class="check-row" for="reg-sin-whatsapp">
+          <input type="checkbox" id="reg-sin-whatsapp" name="sin_whatsapp" />
+          <span>No tengo WhatsApp (solo tienda física)</span>
+        </label>
       </div>
 
       <div class="field">
@@ -409,6 +437,14 @@ function renderCats(){
     });
   }
 }
+function isVerified(b){
+  // Verificado: datos contrastados con su publicación en el grupo de Facebook
+  // (postUrl) o con su sitio/listado público oficial (Restaurante Teo's).
+  return !!b.postUrl || b.name === "Restaurante Teo's";
+}
+function verifiedBadge(){
+  return '<span class="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span>';
+}
 function cardHTML(b){
   var img = IMAGES[b.imageKey] || {};
   var waText = encodeURIComponent("Hola " + b.name + ", vi su negocio en el directorio de Bosques de la Paz y quiero hacer un pedido.");
@@ -419,12 +455,12 @@ function cardHTML(b){
   if(b.landlineDisplay) details += '<li><b>Teléfono:</b><span>'+esc(b.landlineDisplay)+'</span></li>';
   if(b.whatsappDisplay) details += '<li><b>WhatsApp:</b><span>'+esc(b.whatsappDisplay)+'</span></li>';
   return '<article class="card">'
-    + '<div class="card-media"><img src="'+esc(img.src||"")+'" alt="'+esc(img.alt||b.name)+'" loading="lazy">'+(img.isReal ? '' : '<span class="photo-note">Foto ilustrativa</span>')+'</div>'
+    + '<div class="card-media"><img src="'+esc(img.src||"")+'" alt="'+esc(img.alt||b.name)+'" loading="lazy">'+(img.isReal ? '' : '<button type="button" class="photo-claim js-claim" data-name="'+esc(b.name)+'" aria-label="Reclamar el negocio '+esc(b.name)+'">¿Es tu negocio? Reclámalo</button>')+'</div>'
     + '<div class="card-body">'
     + '<div class="tags"><span class="tag">'+esc(b.subcategory||b.category)+'</span>'
     + (b.isHomeSeller ? '<span class="tag home">Emprendimiento · desde casa</span>' : '')
     + '</div>'
-    + '<h3>'+esc(b.name)+'</h3>'
+    + '<div class="card-title-row"><h3>'+esc(b.name)+'</h3>'+(isVerified(b) ? verifiedBadge() : '')+'</div>'
     + (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')
     + '<ul class="details">'+details+'</ul>'
     + (b.whatsappDigits ? '<div class="wa-btn"><a href="https://wa.me/'+esc(b.whatsappDigits)+'?text='+waText+'" target="_blank" rel="noreferrer" aria-label="Pedir por WhatsApp a '+esc(b.name)+'">'+waIcon()+' Pedir por WhatsApp</a></div>' : '')
@@ -475,15 +511,30 @@ render();
   var fotoErr = document.getElementById("fotoErr");
   var fotoInputEl = document.getElementById("reg-foto");
   var whatsappInput = document.getElementById("reg-whatsapp");
+  var sinWhatsapp = document.getElementById("reg-sin-whatsapp");
   var MAX_FOTO_BYTES = 2 * 1024 * 1024;
   if(!overlay || !form) return;
 
-  function openSignup(){
+  function openSignup(businessName){
     overlay.hidden = false;
     document.body.classList.add("signup-open");
+    if(businessName){
+      // Viene de «¿Es tu negocio? Reclámalo»: precarga actualización con el nombre exacto
+      if(tipoSelect){
+        tipoSelect.value = "actualizacion";
+        if(updateNote) updateNote.hidden = false;
+      }
+      var nombreInput = document.getElementById("reg-nombre");
+      if(nombreInput){
+        nombreInput.value = businessName.slice(0, 60);
+        var span = form.querySelector('[data-count-for="reg-nombre"]');
+        if(span) span.textContent = String(nombreInput.value.length);
+      }
+    }
     var first = document.getElementById("reg-tipo") || document.getElementById("reg-nombre");
     if(first) first.focus();
   }
+  window.openSignupForm = openSignup;
   function closeSignup(){
     overlay.hidden = true;
     document.body.classList.remove("signup-open");
@@ -530,6 +581,18 @@ render();
     });
   }
 
+  // Sin WhatsApp: desactiva el campo y permite enviar sin número
+  if(sinWhatsapp && whatsappInput){
+    sinWhatsapp.addEventListener("change", function(){
+      whatsappInput.disabled = sinWhatsapp.checked;
+      if(sinWhatsapp.checked){
+        whatsappInput.value = "";
+      } else {
+        whatsappInput.focus();
+      }
+    });
+  }
+
   function fotoError(file){
     if(!file) return "";
     if(file.size > MAX_FOTO_BYTES) return "Esa foto pesa más de 2 MB. Elige una foto más liviana (JPG o PNG) e inténtalo de nuevo.";
@@ -571,7 +634,8 @@ render();
     var tipo = tipoSelect ? tipoSelect.value : "nuevo";
     var isUpdate = tipo === "actualizacion";
     var nombre = document.getElementById("reg-nombre").value.trim().slice(0, 60);
-    var whatsapp = document.getElementById("reg-whatsapp").value.replace(/\D/g, "").slice(0, 11);
+    var noWhatsapp = !!(sinWhatsapp && sinWhatsapp.checked);
+    var whatsapp = noWhatsapp ? "" : document.getElementById("reg-whatsapp").value.replace(/\D/g, "").slice(0, 11);
     var categoria = catSelect.value;
     if(categoria === "Otra") categoria = otraInput.value.trim().slice(0, 30);
     var descripcion = document.getElementById("reg-descripcion").value.trim().slice(0, 150);
@@ -587,12 +651,14 @@ render();
       errMsg.hidden = false;
       return;
     }
-    if(!nombre || !whatsapp || !categoria || !delivery){
-      errMsg.textContent = "Faltan datos obligatorios: nombre del negocio, categoría, WhatsApp y si haces entregas a domicilio.";
+    if(!nombre || !categoria || !delivery || (!noWhatsapp && !whatsapp)){
+      errMsg.textContent = noWhatsapp
+        ? "Faltan datos obligatorios: nombre del negocio, categoría y si haces entregas a domicilio."
+        : "Faltan datos obligatorios: nombre del negocio, categoría, WhatsApp y si haces entregas a domicilio. Si no tienes WhatsApp, marca «No tengo WhatsApp (solo tienda física)».";
       errMsg.hidden = false;
       return;
     }
-    if(whatsapp.length < 8 || whatsapp.length > 11){
+    if(!noWhatsapp && (whatsapp.length < 8 || whatsapp.length > 11)){
       errMsg.textContent = "El WhatsApp debe tener solo números, de 8 a 11 dígitos. Revisa el número e inténtalo de nuevo.";
       errMsg.hidden = false;
       return;
@@ -604,7 +670,8 @@ render();
       return;
     }
     var deliveryTag = "[Delivery: " + delivery + "] ";
-    var descripcionFinal = ((isUpdate ? "[ACTUALIZACIÓN] " : "") + deliveryTag + descripcion).trim();
+    var sinWaTag = noWhatsapp ? "[Sin WhatsApp: solo tienda física] " : "";
+    var descripcionFinal = ((isUpdate ? "[ACTUALIZACIÓN] " : "") + sinWaTag + deliveryTag + descripcion).trim();
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando…";
@@ -619,6 +686,7 @@ render();
       submitBtn.disabled = false;
       submitBtn.textContent = "Enviar registro";
       form.reset();
+      if(whatsappInput) whatsappInput.disabled = false;
       otraWrap.hidden = true;
       otraInput.required = false;
       if(updateNote) updateNote.hidden = true;
@@ -639,7 +707,7 @@ render();
         body: JSON.stringify({
           nombre: nombre,
           categoria: categoria,
-          whatsapp: whatsapp,
+          whatsapp: whatsapp || null,
           descripcion: descripcionFinal || null,
           direccion: direccion || null,
           horario: horario || null,
@@ -668,6 +736,23 @@ render();
     } else {
       insertRegistro(null);
     }
+  });
+})();
+</script>
+<script>
+(function(){
+  // «¿Es tu negocio? Reclámalo» en las fotos: abre el formulario de registro
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest(".js-claim") : null;
+    if(!btn) return;
+    if(typeof window.openSignupForm === "function") window.openSignupForm(btn.getAttribute("data-name") || "");
+  });
+  // Volver arriba: botón fijo siempre visible; un toque sube al inicio
+  var toTop = document.getElementById("toTop");
+  if(!toTop) return;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
   });
 })();
 </script>
