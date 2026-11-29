@@ -314,9 +314,9 @@
       </div>
 
       <div class="field">
-        <label for="reg-email">Correo electrónico</label>
-        <input type="email" id="reg-email" name="email" autocomplete="email" maxlength="120" placeholder="Ej.: minegocio@correo.com" />
-        <span class="hint">Opcional. Si tu negocio no tiene correo, puedes dejarlo en blanco.</span>
+        <label for="reg-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="reg-email" name="email" required autocomplete="email" maxlength="120" placeholder="Ej.: minegocio@correo.com" />
+        <span class="hint">Obligatorio. Te escribiremos a este correo para avisarte cuando tu negocio esté publicado en el directorio.</span>
         <span class="privacy-note">Tu correo NO se publicará en el sitio. Solo lo usamos para contactarte sobre tu anuncio y, en el futuro, avisarte de opciones para destacar tu negocio.</span>
       </div>
 
@@ -809,8 +809,8 @@ render();
       errMsg.hidden = false;
       return;
     }
-    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      errMsg.textContent = "El correo electrónico no parece válido. Revísalo e inténtalo de nuevo, o déjalo en blanco si no tienes correo.";
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      errMsg.textContent = "El correo electrónico es obligatorio y debe ser válido. Escríbelo y revísalo e inténtalo de nuevo.";
       errMsg.hidden = false;
       return;
     }
