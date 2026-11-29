@@ -154,11 +154,13 @@
   .signup-head p{margin:8px 0 0;color:var(--dim);font-size:14.5px;line-height:1.5}
   .signup-close{flex-shrink:0;width:44px;height:44px;min-height:44px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
   .signup-form{margin-top:20px;display:grid;gap:16px}
+  .form-section-title{font-family:var(--font-display);font-size:17px;font-weight:700;margin:8px 0 -2px;padding-top:16px;border-top:1px solid var(--border);letter-spacing:-.01em}
   .field{display:grid;gap:7px}
   .field label{font-weight:700;font-size:14.5px}
   .field label .req{color:#b91c1c}
   @media (prefers-color-scheme: dark){ .field label .req{color:#fca5a5} }
-  .field input[type="text"],.field input[type="tel"],.field select,.field textarea{width:100%;min-height:50px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:12px 14px;font-size:16px;outline:none}
+  .field input[type="text"],.field input[type="tel"],.field input[type="email"],.field select,.field textarea{width:100%;min-height:50px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:12px 14px;font-size:16px;outline:none}
+  .field .privacy-note{font-size:13.5px;line-height:1.5;color:var(--accent-text);background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-weight:600}
   .field textarea{min-height:88px;resize:vertical}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
   .field input[type="file"]{width:100%;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);padding:12px 14px;font-size:14.5px;min-height:50px}
@@ -289,6 +291,27 @@
           <input type="checkbox" id="reg-sin-whatsapp" name="sin_whatsapp" />
           <span>No tengo WhatsApp (solo tienda física)</span>
         </label>
+      </div>
+
+      <h3 class="form-section-title">Datos de contacto (no se publican)</h3>
+
+      <div class="field">
+        <label for="reg-nombre-contacto">Nombre <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="reg-nombre-contacto" name="nombre_contacto" required maxlength="40" autocomplete="given-name" placeholder="Ej.: María" />
+        <span class="hint">Tu nombre, como persona de contacto del negocio. No se publicará en el directorio.</span>
+      </div>
+
+      <div class="field">
+        <label for="reg-apellido-contacto">Apellido</label>
+        <input type="text" id="reg-apellido-contacto" name="apellido_contacto" maxlength="40" autocomplete="family-name" placeholder="Ej.: Hernández" />
+        <span class="hint">Opcional. Tampoco se publicará.</span>
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Correo electrónico</label>
+        <input type="email" id="reg-email" name="email" autocomplete="email" maxlength="120" placeholder="Ej.: minegocio@correo.com" />
+        <span class="hint">Opcional. Si tu negocio no tiene correo, puedes dejarlo en blanco.</span>
+        <span class="privacy-note">Tu correo NO se publicará en el sitio. Solo lo usamos para contactarte sobre tu anuncio y, en el futuro, avisarte de opciones para destacar tu negocio.</span>
       </div>
 
       <div class="field">
@@ -638,6 +661,12 @@ render();
     var whatsapp = noWhatsapp ? "" : document.getElementById("reg-whatsapp").value.replace(/\D/g, "").slice(0, 11);
     var categoria = catSelect.value;
     if(categoria === "Otra") categoria = otraInput.value.trim().slice(0, 30);
+    var emailInput = document.getElementById("reg-email");
+    var email = emailInput ? emailInput.value.trim().slice(0, 120) : "";
+    var nombreContactoInput = document.getElementById("reg-nombre-contacto");
+    var nombreContacto = nombreContactoInput ? nombreContactoInput.value.trim().slice(0, 40) : "";
+    var apellidoContactoInput = document.getElementById("reg-apellido-contacto");
+    var apellidoContacto = apellidoContactoInput ? apellidoContactoInput.value.trim().slice(0, 40) : "";
     var descripcion = document.getElementById("reg-descripcion").value.trim().slice(0, 150);
     var direccion = document.getElementById("reg-direccion").value.trim().slice(0, 80);
     var horario = document.getElementById("reg-horario").value.trim().slice(0, 60);
@@ -655,6 +684,16 @@ render();
       errMsg.textContent = noWhatsapp
         ? "Faltan datos obligatorios: nombre del negocio, categoría y si haces entregas a domicilio."
         : "Faltan datos obligatorios: nombre del negocio, categoría, WhatsApp y si haces entregas a domicilio. Si no tienes WhatsApp, marca «No tengo WhatsApp (solo tienda física)».";
+      errMsg.hidden = false;
+      return;
+    }
+    if(!nombreContacto){
+      errMsg.textContent = "Falta tu nombre en los datos de contacto. Escríbelo, por favor; no se publicará en el sitio.";
+      errMsg.hidden = false;
+      return;
+    }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      errMsg.textContent = "El correo electrónico no parece válido. Revísalo e inténtalo de nuevo, o déjalo en blanco si no tienes correo.";
       errMsg.hidden = false;
       return;
     }
@@ -708,6 +747,9 @@ render();
           nombre: nombre,
           categoria: categoria,
           whatsapp: whatsapp || null,
+          email: email || null,
+          nombre_contacto: nombreContacto,
+          apellido_contacto: apellidoContacto || null,
           descripcion: descripcionFinal || null,
           direccion: direccion || null,
           horario: horario || null,
