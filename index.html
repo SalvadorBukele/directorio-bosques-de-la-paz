@@ -100,8 +100,6 @@
   .photo-claim:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .card-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
   .card-title-row h3{margin:0}
-  .verified{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;line-height:1;padding:5px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
-  .verified svg{flex-shrink:0}
   .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
   .tag{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--tag-bg);color:var(--tag-text)}
@@ -115,10 +113,6 @@
   .wa-btn{margin-top:auto;padding-top:16px}
   .wa-btn a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:12px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;padding:12px 14px}
   .wa-btn a:hover{background:var(--wa-hover)}
-  .post-link{margin-top:6px}
-  .post-link a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;font-size:13.5px;font-weight:700;color:var(--accent-text);text-decoration:none}
-  .post-link a:hover{text-decoration:underline}
-  .post-link a:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:2px;border-radius:8px}
   .empty{padding:48px 20px;text-align:center;color:var(--dim);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
   .empty strong{color:var(--text);display:block;font-size:17px;margin-bottom:6px}
   .count-note{margin:22px 0 0;text-align:center;color:var(--dim);font-size:13.5px}
@@ -403,19 +397,19 @@ var BUSINESSES = [
   {name:"Restaurante Teo's",category:"Comida",subcategory:"Restaurante",description:"Restaurante en Bosques de la Paz.",whatsappDigits:"50360286973",whatsappDisplay:"6028-6973",hours:"",address:"Blvd. Bosques de la Paz 21 Ote. #34",deliveryInfo:"",isHomeSeller:false,imageKey:"teos"},
   {name:"Republic Wings",category:"Comida",subcategory:"Alitas",description:"Alitas.",whatsappDigits:"50360314595",whatsappDisplay:"6031-4595",hours:"",address:"",deliveryInfo:"",isHomeSeller:false,imageKey:"republic-wings"},
   {name:"Rosticería Flores",category:"Comida",subcategory:"Pollo rostizado",description:"Pollo rostizado al carbón.",whatsappDigits:"50377444377",whatsappDisplay:"7744-4377",hours:"",address:"Calle 15 Pte., Eucalipto #9",deliveryInfo:"",isHomeSeller:false,imageKey:"pollo-rostizado"},
-  {name:"Los Tres Pandas",category:"Comida",subcategory:"Comida china",description:"Comida china.",whatsappDigits:"50368357632",whatsappDisplay:"6835-7632",postUrl:"https://facebook.com/groups/774082960896908/permalink/1464405238531340/",hours:"",address:"Calle 9 Pte. Casa 48",deliveryInfo:"",isHomeSeller:false,imageKey:"china"},
+  {name:"Los Tres Pandas",category:"Comida",subcategory:"Comida china",description:"Comida china.",whatsappDigits:"50368357632",whatsappDisplay:"6835-7632",hours:"",address:"Calle 9 Pte. Casa 48",deliveryInfo:"",isHomeSeller:false,imageKey:"china"},
   {name:"Bendita Parrilla",category:"Comida",subcategory:"Parrilla",description:"Parrilla.",whatsappDigits:"50375513471",whatsappDisplay:"7551-3471",hours:"11:30 a. m. – 2:00 p. m. y 5:00 – 9:00 p. m.",address:"Calle 20 Pte. 5",deliveryInfo:"",isHomeSeller:false,imageKey:"parrilla"},
   {name:"Mr Pollo",category:"Comida",subcategory:"Pollo",description:"Venta de pollo.",whatsappDigits:"50376536844",whatsappDisplay:"7653-6844",hours:"Cierra a las 3:00 p. m.",address:"Calle «A»",deliveryInfo:"",isHomeSeller:false,imageKey:"pollo-frito"},
-  {name:"RobyDogs",category:"Comida",subcategory:"Comida rápida",description:"Comida rápida y hot dogs.",whatsappDigits:"50375507277",whatsappDisplay:"7550-7277",postUrl:"https://facebook.com/groups/774082960896908/permalink/861094428862427/",hours:"5:00 – 10:00 p. m., todos los días",address:"Calle 15 Poniente",deliveryInfo:"",isHomeSeller:false,imageKey:"robydogs"},
+  {name:"RobyDogs",category:"Comida",subcategory:"Comida rápida",description:"Comida rápida y hot dogs.",whatsappDigits:"50375507277",whatsappDisplay:"7550-7277",hours:"5:00 – 10:00 p. m., todos los días",address:"Calle 15 Poniente",deliveryInfo:"",isHomeSeller:false,imageKey:"robydogs"},
   {name:"Panadería Tulita Montano",category:"Comida",subcategory:"Panadería",description:"Panadería y pan dulce. Sucursal Bosques de la Paz.",whatsappDigits:"50372902057",whatsappDisplay:"7290-2057",hours:"",address:"Calle 20 Pte. Casa 5",deliveryInfo:"Domicilio en Bosques de 2:00 a 7:00 p. m.",isHomeSeller:false,imageKey:"pan"},
   {name:"Big Frozen",category:"Comida",subcategory:"Frozen y jugos",description:"Frozen drinks, jugos naturales, frappés, licuados y comida rápida.",whatsappDigits:"50372678071",whatsappDisplay:"7267-8071",hours:"Lunes a viernes 2:00 – 8:00 p. m., sábado 2:00 – 7:00 p. m.",address:"Boulevard Bosques de la Paz 13",deliveryInfo:"",isHomeSeller:false,imageKey:"big-frozen-real"},
   {name:"Tyto's",category:"Comida",subcategory:"Restaurante",description:"Restaurante.",whatsappDigits:"",whatsappDisplay:"",hours:"5:00 – 10:00 p. m., cerrado miércoles",address:"",deliveryInfo:"",isHomeSeller:false,imageKey:"almuerzo"},
-  {name:"Los Antojitos",category:"Comida",subcategory:"Comida típica",description:"Comida típica salvadoreña para llevar.",whatsappDigits:"50360132448",whatsappDisplay:"6013-2448",postUrl:"https://facebook.com/groups/774082960896908/permalink/1409279580710573/",hours:"Para llevar 2:00 – 7:00 p. m.",address:"",deliveryInfo:"Domicilio gratis, sin mínimo",isHomeSeller:true,imageKey:"tipica"},
-  {name:"Asaditos La 20",category:"Comida",subcategory:"Pupusas y asados",description:"Pupusas, tacos, burritos y carne asada.",whatsappDigits:"50374993934",whatsappDisplay:"7499-3934",postUrl:"https://facebook.com/groups/774082960896908/permalink/1466413394997191/",hours:"",address:"Calle 20 Poniente",deliveryInfo:"",isHomeSeller:true,imageKey:"parrilla"},
-  {name:"Almuerzos",category:"Comida",subcategory:"Almuerzos",description:"Venta de almuerzos.",whatsappDigits:"50372725138",whatsappDisplay:"7272-5138",postUrl:"https://facebook.com/groups/774082960896908/permalink/1107738170864717/",hours:"",address:"",deliveryInfo:"Domicilio gratis",isHomeSeller:true,imageKey:"almuerzo"},
-  {name:"Pupusería La 23",category:"Comida",subcategory:"Pupusas y sopa de gallina",description:"Pupusas y sopa de gallina.",whatsappDigits:"50371065334",whatsappDisplay:"7106-5334",postUrl:"https://facebook.com/groups/774082960896908/permalink/1469232861381911/",hours:"Miércoles a domingo 5:30 – 9:30 p. m.",address:"Calle 23 Oriente Casa 4",deliveryInfo:"",isHomeSeller:true,imageKey:"pupuseria-la23"},
-  {name:"Veliss Cakes SV",category:"Comida",subcategory:"Postres",description:"Cafetería, postres y bebidas.",whatsappDigits:"50377415597",whatsappDisplay:"7741-5597",postUrl:"https://facebook.com/groups/774082960896908/permalink/1469355848036279/",hours:"",address:"Calle 23 Ote. Casa #1",deliveryInfo:"",isHomeSeller:true,imageKey:"veliss"},
-  {name:"Sándwiches, flan y frijoles",category:"Comida",subcategory:"Sándwiches y postres",description:"Sándwiches, flan, gelatina y frijoles.",whatsappDigits:"50370044661",whatsappDisplay:"7004-4661",postUrl:"https://facebook.com/groups/774082960896908/permalink/1413865610251970/",hours:"",address:"",deliveryInfo:"Pedido mínimo $2 para domicilio",isHomeSeller:true,imageKey:"sandwich"},
+  {name:"Los Antojitos",category:"Comida",subcategory:"Comida típica",description:"Comida típica salvadoreña para llevar.",whatsappDigits:"50360132448",whatsappDisplay:"6013-2448",hours:"Para llevar 2:00 – 7:00 p. m.",address:"",deliveryInfo:"Domicilio gratis, sin mínimo",isHomeSeller:true,imageKey:"tipica"},
+  {name:"Asaditos La 20",category:"Comida",subcategory:"Pupusas y asados",description:"Pupusas, tacos, burritos y carne asada.",whatsappDigits:"50374993934",whatsappDisplay:"7499-3934",hours:"",address:"Calle 20 Poniente",deliveryInfo:"",isHomeSeller:true,imageKey:"parrilla"},
+  {name:"Almuerzos",category:"Comida",subcategory:"Almuerzos",description:"Venta de almuerzos.",whatsappDigits:"50372725138",whatsappDisplay:"7272-5138",hours:"",address:"",deliveryInfo:"Domicilio gratis",isHomeSeller:true,imageKey:"almuerzo"},
+  {name:"Pupusería La 23",category:"Comida",subcategory:"Pupusas y sopa de gallina",description:"Pupusas y sopa de gallina.",whatsappDigits:"50371065334",whatsappDisplay:"7106-5334",hours:"Miércoles a domingo 5:30 – 9:30 p. m.",address:"Calle 23 Oriente Casa 4",deliveryInfo:"",isHomeSeller:true,imageKey:"pupuseria-la23"},
+  {name:"Veliss Cakes SV",category:"Comida",subcategory:"Postres",description:"Cafetería, postres y bebidas.",whatsappDigits:"50377415597",whatsappDisplay:"7741-5597",hours:"",address:"Calle 23 Ote. Casa #1",deliveryInfo:"",isHomeSeller:true,imageKey:"veliss"},
+  {name:"Sándwiches, flan y frijoles",category:"Comida",subcategory:"Sándwiches y postres",description:"Sándwiches, flan, gelatina y frijoles.",whatsappDigits:"50370044661",whatsappDisplay:"7004-4661",hours:"",address:"",deliveryInfo:"Pedido mínimo $2 para domicilio",isHomeSeller:true,imageKey:"sandwich"},
   {name:"Pupusas",category:"Comida",subcategory:"Pupusas",description:"Pupusas, 3 por $1.",whatsappDigits:"50372392985",whatsappDisplay:"7239-2985",hours:"",address:"",deliveryInfo:"Con servicio a domicilio",isHomeSeller:true,imageKey:"pupusas"},
   {name:"Panes con Pollo",category:"Comida",subcategory:"Panes con pollo",description:"Panes con pollo, para recoger y a domicilio.",whatsappDigits:"50370124242",whatsappDisplay:"7012-4242",hours:"",address:"",deliveryInfo:"",isHomeSeller:true,imageKey:"panes-pollo"},
   {name:"Tortas y hamburguesas",category:"Comida",subcategory:"Tortas y hamburguesas",description:"Tortas y hamburguesas.",whatsappDigits:"50376287361",whatsappDisplay:"7628-7361",hours:"",address:"",deliveryInfo:"",isHomeSeller:true,imageKey:"hamburguesa"},
@@ -468,14 +462,6 @@ function renderCats(){
     });
   }
 }
-function isVerified(b){
-  // Verificado: datos contrastados con su publicación en el grupo de Facebook
-  // (postUrl) o con su sitio/listado público oficial (Restaurante Teo's).
-  return !!b.postUrl || b.name === "Restaurante Teo's";
-}
-function verifiedBadge(){
-  return '<span class="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span>';
-}
 function cardHTML(b){
   var img = IMAGES[b.imageKey] || {};
   var waText = encodeURIComponent("Hola " + b.name + ", vi su negocio en el directorio de Bosques de la Paz y quiero hacer un pedido.");
@@ -491,11 +477,10 @@ function cardHTML(b){
     + '<div class="tags"><span class="tag">'+esc(b.subcategory||b.category)+'</span>'
     + (b.isHomeSeller ? '<span class="tag home">Emprendimiento · desde casa</span>' : '')
     + '</div>'
-    + '<div class="card-title-row"><h3>'+esc(b.name)+'</h3>'+(isVerified(b) ? verifiedBadge() : '')+'</div>'
+    + '<div class="card-title-row"><h3>'+esc(b.name)+'</h3></div>'
     + (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')
     + '<ul class="details">'+details+'</ul>'
     + (b.whatsappDigits ? '<div class="wa-btn"><a href="https://wa.me/'+esc(b.whatsappDigits)+'?text='+waText+'" target="_blank" rel="noreferrer" aria-label="Pedir por WhatsApp a '+esc(b.name)+'">'+waIcon()+' Pedir por WhatsApp</a></div>' : '')
-    + (b.postUrl ? '<div class="post-link"><a href="'+esc(b.postUrl)+'" target="_blank" rel="noreferrer">Ver fotos reales en su publicación de Facebook</a></div>' : '')
     + '</div></article>';
 }
 function render(){
