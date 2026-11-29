@@ -672,9 +672,9 @@
   .share-wa:hover{background:#1ebe5d}
   .share-wa:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:3px}
   .share-wa svg{flex-shrink:0}
-  .search{margin-top:26px;position:relative;max-width:620px}
-  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
-  .search input{width:100%;min-height:54px;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:14px 18px 14px 46px;font-size:16px;color:var(--text);box-shadow:var(--shadow);outline:none}
+  .search{margin:18px 0 2px;position:relative;max-width:480px}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+  .search input{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:10px 14px 10px 38px;font-size:15px;color:var(--text);box-shadow:none;outline:none}
   .search input::placeholder{color:var(--dim)}
   .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent)}
   /* Navegación por categorías — páginas del directorio */
@@ -752,6 +752,7 @@
   .mail-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--accent-text);font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:var(--shadow)}
   .mail-btn:hover{background:var(--accent-soft)}
   .mail-btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent);outline-offset:2px}
+  .invite-line{margin:18px 0 0;background:var(--accent-soft);color:var(--accent-text);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.5;font-weight:600}
   .invite-block{margin-top:18px;background:var(--accent-soft);color:var(--accent-text);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.55;font-weight:600}
   .invite-block p{margin:0}
   .invite-block .mail-btn{margin-top:10px;background:var(--surface);box-shadow:none}
@@ -803,14 +804,6 @@
     <p class="hero-eyebrow">Directorio vecinal</p>
     <h1 id="titulo">Bienvenido al directorio de <span>Bosques de la Paz</span></h1>
     <p class="lead">Aquí están los negocios de la colonia en un solo lugar. Baja para ver la comida y usa las secciones de abajo para ir a servicios, salud, belleza y tiendas. Para pedir, toca el botón de WhatsApp de cada negocio.</p>
-
-    <a class="share-wa" href="https://wa.me/?text=%C2%A1Mira!%20El%20directorio%20de%20negocios%20de%20Bosques%20de%20la%20Paz%20%E2%80%94%20encuentra%20comida%2C%20tiendas%20y%20servicios%20de%20la%20colonia%3A%20https%3A%2F%2Fdirectorio-bosques-de-la-paz.vercel.app" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Compartir por WhatsApp</a>
-
-    <div class="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <label class="sr-only" for="buscador">Buscar un negocio</label>
-      <input id="buscador" type="search" placeholder="Buscar un negocio…" autocomplete="off" />
-    </div>
   </section>
 
   <!-- Secciones / páginas por categoría -->
@@ -818,6 +811,12 @@
     <p class="cats-label">Secciones</p>
     <div class="cats-row" id="catsRow"></div>
   </nav>
+
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <label class="sr-only" for="buscador">Buscar un negocio</label>
+    <input id="buscador" type="search" placeholder="Buscar un negocio…" autocomplete="off" />
+  </div>
 
   <section aria-label="Negocios">
     <div class="section-head">
@@ -835,7 +834,7 @@
   <footer>
     <p><strong>Directorio de Negocios — Bosques de la Paz</strong><br>Ilopango, El Salvador · Hecho para la colonia</p>
     <p>¿Es tu negocio? Toca «Reclámalo» en tu foto para corregir tus datos y subir tu foto real.<br>Horarios y domicilios según cada negocio.</p>
-    <p><a class="mail-btn" href="mailto:maskottawa@gmail.com?subject=Directorio%20Bosques%20de%20la%20Paz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escríbenos por correo</a></p>
+    <p><a class="mail-btn" href="mailto:maskottawa@gmail.com?subject=Directorio%20Bosques%20de%20la%20Paz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escríbenos por correo</a><br><a class="share-wa" href="https://wa.me/?text=%C2%A1Mira!%20El%20directorio%20de%20negocios%20de%20Bosques%20de%20la%20Paz%20%E2%80%94%20encuentra%20comida%2C%20tiendas%20y%20servicios%20de%20la%20colonia%3A%20https%3A%2F%2Fdirectorio-bosques-de-la-paz.vercel.app" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Compartir por WhatsApp</a></p>
   </footer>
 </main>
 
@@ -858,21 +857,9 @@
       <button type="button" class="signup-close" id="closeSignup" aria-label="Cerrar el formulario de registro">✕</button>
     </div>
 
-    <div class="invite-block">
-      <p>¿Vendes desde casa o por Facebook y no sabes si cuentas como negocio? ¡Claro que sí! Si el formulario te parece mucho, escríbenos por correo y te ayudamos a llenarlo paso a paso.</p>
-      <a class="mail-btn" href="mailto:maskottawa@gmail.com?subject=Directorio%20Bosques%20de%20la%20Paz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escríbenos por correo</a>
-    </div>
+    <p class="invite-line">¿Vendes desde casa o por Facebook? ¡Claro que cuentas como negocio!</p>
 
     <form class="signup-form" id="signupForm" novalidate>
-      <div class="field">
-        <label for="reg-tipo">¿Tu negocio ya aparece en el directorio? <span class="req" aria-hidden="true">*</span></label>
-        <select id="reg-tipo" name="tipo" required>
-          <option value="">Selecciona una opción</option>
-          <option value="nuevo">No, es un negocio nuevo</option>
-          <option value="actualizacion">Sí, quiero actualizar mis datos</option>
-        </select>
-      </div>
-
       <div class="field">
         <label for="reg-nombre">Nombre del negocio <span class="req" aria-hidden="true">*</span></label>
         <input type="text" id="reg-nombre" name="nombre" required maxlength="60" autocomplete="organization" placeholder="Ej.: Pupusería La Esquina" />
@@ -957,6 +944,11 @@
 
       <div class="signup-msg ok" id="signupOk" role="status" hidden>Recibimos tu registro. Revisaremos tu negocio y lo publicaremos pronto.</div>
       <div class="signup-msg err" id="signupErr" role="alert" hidden>No pudimos enviar tu registro. Revisa tu conexión e inténtalo de nuevo.</div>
+
+      <div class="invite-block">
+        <p>¿Vendes desde casa o por Facebook y no sabes si cuentas como negocio? ¡Claro que sí! Si el formulario te parece mucho, escríbenos por correo y te ayudamos a llenarlo paso a paso.</p>
+        <a class="mail-btn" href="mailto:maskottawa@gmail.com?subject=Directorio%20Bosques%20de%20la%20Paz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Escríbenos por correo</a>
+      </div>
 
       <button type="submit" class="signup-submit" id="signupSubmit">Enviar registro</button>
     </form>
@@ -1140,8 +1132,6 @@ render();
   var okMsg = document.getElementById("signupOk");
   var errMsg = document.getElementById("signupErr");
   var submitBtn = document.getElementById("signupSubmit");
-  var tipoSelect = document.getElementById("reg-tipo");
-  var updateNote = null;
   var fotoErr = document.getElementById("fotoErr");
   var fotoInputEl = document.getElementById("reg-foto");
   var whatsappInput = document.getElementById("reg-whatsapp");
@@ -1152,11 +1142,7 @@ render();
     overlay.hidden = false;
     document.body.classList.add("signup-open");
     if(businessName){
-      // Viene de «¿Es tu negocio? Reclámalo»: precarga actualización con el nombre exacto
-      if(tipoSelect){
-        tipoSelect.value = "actualizacion";
-        if(updateNote) updateNote.hidden = false;
-      }
+      // Viene de «¿Es tu negocio? Reclámalo»: precarga el nombre del negocio
       var nombreInput = document.getElementById("reg-nombre");
       if(nombreInput){
         nombreInput.value = businessName.slice(0, 60);
@@ -1164,7 +1150,7 @@ render();
         if(span) span.textContent = String(nombreInput.value.length);
       }
     }
-    var first = document.getElementById("reg-tipo") || document.getElementById("reg-nombre");
+    var first = document.getElementById("reg-nombre");
     if(first) first.focus();
   }
   window.openSignupForm = openSignup;
@@ -1384,8 +1370,6 @@ render();
     errMsg.hidden = true;
     if(fotoErr){ fotoErr.hidden = true; fotoErr.textContent = ""; }
 
-    var tipo = tipoSelect ? tipoSelect.value : "nuevo";
-    var isUpdate = tipo === "actualizacion";
     var nombre = document.getElementById("reg-nombre").value.trim().slice(0, 60);
     var noWhatsapp = !!(sinWhatsapp && sinWhatsapp.checked);
     var whatsapp = noWhatsapp ? "" : document.getElementById("reg-whatsapp").value.replace(/\D/g, "").slice(0, 11);
@@ -1406,11 +1390,6 @@ render();
     var fotoInput = document.getElementById("reg-foto");
     var fotoFile = (fotoInput.files && fotoInput.files.length) ? fotoInput.files[0] : null;
 
-    if(!tipo){
-      errMsg.textContent = "Primero dinos si tu negocio ya aparece en el directorio o si es un negocio nuevo.";
-      errMsg.hidden = false;
-      return;
-    }
     if(!nombre || !delivery || !mesas || (!noWhatsapp && !whatsapp)){
       errMsg.textContent = noWhatsapp
         ? "Faltan datos obligatorios: nombre del negocio, si haces entregas a domicilio y si tienes mesas para comer en el lugar."
@@ -1442,7 +1421,7 @@ render();
     var deliveryTag = "[Delivery: " + delivery + "] ";
     var mesasTag = "[Mesas: " + mesas + "] ";
     var sinWaTag = noWhatsapp ? "[Sin WhatsApp: solo tienda física] " : "";
-    var descripcionFinal = ((isUpdate ? "[ACTUALIZACIÓN] " : "") + sinWaTag + deliveryTag + mesasTag + descripcion).trim();
+    var descripcionFinal = (sinWaTag + deliveryTag + mesasTag + descripcion).trim();
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Enviando…";
