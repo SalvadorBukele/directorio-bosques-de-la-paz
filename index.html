@@ -11,7 +11,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Directorio de negocios de Bosques de la Paz, Ilopango. Comida, servicios, salud, belleza y tiendas de la colonia, con pedidos por WhatsApp." />
+<meta name="description" content="Directorio de negocios de Bosques de la Paz, Ilopango. Comida, servicios, salud y belleza y tiendas y abarrotes de la colonia, con pedidos por WhatsApp." />
 <meta name="google-site-verification" content="0kTmnhpDraP5EdKLD-70FPm7HJJd0K1z6I4-pHxyH2k" />
 <script type="application/ld+json">
 {
@@ -807,7 +807,7 @@
   <section class="hero" aria-labelledby="titulo">
     <p class="hero-eyebrow">Directorio vecinal</p>
     <h1 id="titulo">Bienvenido al directorio de <span>Bosques de la Paz</span></h1>
-    <p class="lead">Aquí están los negocios de la colonia en un solo lugar. Baja para ver la comida y usa las secciones de abajo para ir a servicios, salud, belleza y tiendas. Para pedir, toca el botón de WhatsApp de cada negocio.</p>
+    <p class="lead">Aquí están los negocios de la colonia en un solo lugar. Baja para ver la comida y usa las secciones de abajo para ir a servicios, salud y belleza y tiendas y abarrotes. Para pedir, toca el botón de WhatsApp de cada negocio.</p>
   </section>
 
   <!-- Secciones / páginas por categoría -->
@@ -878,11 +878,9 @@
         <select id="reg-categoria" name="categoria" required>
           <option value="">Selecciona una opción</option>
           <option value="Comida">Comida</option>
-          <option value="Tiendas y abarrotes">Tiendas y abarrotes</option>
-          <option value="Tiendas">Tiendas</option>
           <option value="Servicios">Servicios</option>
-          <option value="Salud">Salud</option>
-          <option value="Belleza">Belleza</option>
+          <option value="Salud y Belleza">Salud y Belleza</option>
+          <option value="Tiendas y abarrotes">Tiendas y abarrotes</option>
         </select>
       </div>
 
@@ -1048,17 +1046,17 @@ var BUSINESSES = [
   {name:"Pupusas de arroz (Calle 11 Poniente)",eatIn:false,category:"Comida",subcategory:"Pupusas",description:"Pupusas solo de arroz.",whatsappDigits:"50373730885",whatsappDisplay:"7373-0885",hours:"Desde las 6:00 p. m.",address:"Calle 11 Poniente #2",deliveryInfo:"",isHomeSeller:true,imageKey:"pupusas"},
   {name:"CompuClinic SV",category:"Servicios",subcategory:"Reparación de computadoras",description:"Reparación y mantenimiento de computadoras e impresoras, instalación de Windows, Office y antivirus, impresiones láser, carnets en PVC y venta de accesorios para PC.",whatsappDigits:"50378152443",whatsappDisplay:"7815-2443",hours:"",address:"Calle 27 Oriente, casa #65, local rojo, frente al Colegio Bautista",deliveryInfo:"",isHomeSeller:false,imageKey:"computadora"},
   {name:"Car Wash",category:"Servicios",subcategory:"Lavado de autos",description:"Lavado exterior y aspirado de vehículos.",whatsappDigits:"50373977751",whatsappDisplay:"7397-7751",hours:"Desde las 7:00 a. m., todos los días",address:"C. Antigua Panamericana",deliveryInfo:"",isHomeSeller:false,imageKey:"carwash"},
-  {name:"Botiquín Bosques de la Paz",category:"Salud",subcategory:"Farmacia",description:"Botiquín y farmacia.",whatsappDigits:"50375717094",whatsappDisplay:"7571-7094",hours:"Lunes a viernes 7:30 a. m. – 8:00 p. m., sábado 9:00 a. m. – 8:00 p. m., domingo cerrado",address:"Calle 19 Oriente",deliveryInfo:"",isHomeSeller:false,imageKey:"farmacia"},
-  {name:"Clínica Dental Esmeralda",category:"Salud",subcategory:"Clínica dental",description:"Clínica dental. Dentista: Dra. Nancy Reyes.",whatsappDigits:"50375597689",whatsappDisplay:"7559-7689",landlineDisplay:"2523-7257",hours:"",address:"Calle 14 Pte., Polg. 27 #69",deliveryInfo:"",isHomeSeller:false,imageKey:"dental"},
-  {name:"Clínica Dental Dra. Hernández",category:"Salud",subcategory:"Clínica dental",description:"Clínica dental.",whatsappDigits:"50364316612",whatsappDisplay:"6431-6612",hours:"Lunes a sábado 9:00 a. m. – 7:00 p. m., domingo 2:00 – 5:00 p. m.",address:"Calle 20 Poniente, Polígono 35A Casa 7",deliveryInfo:"",isHomeSeller:false,imageKey:"dental"},
-  {name:"Slimy Vet",category:"Salud",subcategory:"Veterinaria",description:"Veterinaria.",whatsappDigits:"50369671720",whatsappDisplay:"6967-1720",hours:"Abierto todos los días",address:"Boulevard Bosques de la Paz 12",deliveryInfo:"",isHomeSeller:false,imageKey:"veterinaria"},
-  {name:"Ely Salón & Beauty Supply",category:"Belleza",subcategory:"Salón de belleza",description:"Salón de belleza y venta de productos y accesorios de belleza: tintes, limas, alicates, acetona, shampoo y más.",whatsappDigits:"50375113961",whatsappDisplay:"7511-3961",hours:"8:00 a. m. – 7:00 p. m.",address:"Calle 12 Poniente, casa #74",deliveryInfo:"Con servicio a domicilio",isHomeSeller:false,imageKey:"salon"},
-  {name:"Bamboo Salin",category:"Belleza",subcategory:"Salón y spa",description:"Salón de belleza y spa.",whatsappDigits:"",whatsappDisplay:"",hours:"",address:"Pasaje N 27 Ote",deliveryInfo:"",isHomeSeller:false,imageKey:"salon"},
-  {name:"KADIAZ Boutique",category:"Tiendas",subcategory:"Boutique de ropa",description:"Boutique de ropa de diseño propio: diseña, patrona y confecciona sus prendas. Atención mediante cita.",whatsappDigits:"50379549270",whatsappDisplay:"7954-9270",hours:"",address:"Calle 3 Oriente, casa 35",deliveryInfo:"",isHomeSeller:false,imageKey:"ropa"},
-  {name:"Venta de ropa (Calle 4 Poniente)",category:"Tiendas",subcategory:"Venta de ropa",description:"Venta de jeans para dama y caballero, blusas, vestidos y ropa interior. Hace envíos y acepta transferencias.",whatsappDigits:"50376633339",whatsappDisplay:"7663-3339",hours:"",address:"Calle 4 Poniente #26",deliveryInfo:"",isHomeSeller:false,imageKey:"ropa"}
+  {name:"Botiquín Bosques de la Paz",category:"Salud y Belleza",subcategory:"Farmacia",description:"Botiquín y farmacia.",whatsappDigits:"50375717094",whatsappDisplay:"7571-7094",hours:"Lunes a viernes 7:30 a. m. – 8:00 p. m., sábado 9:00 a. m. – 8:00 p. m., domingo cerrado",address:"Calle 19 Oriente",deliveryInfo:"",isHomeSeller:false,imageKey:"farmacia"},
+  {name:"Clínica Dental Esmeralda",category:"Salud y Belleza",subcategory:"Clínica dental",description:"Clínica dental. Dentista: Dra. Nancy Reyes.",whatsappDigits:"50375597689",whatsappDisplay:"7559-7689",landlineDisplay:"2523-7257",hours:"",address:"Calle 14 Pte., Polg. 27 #69",deliveryInfo:"",isHomeSeller:false,imageKey:"dental"},
+  {name:"Clínica Dental Dra. Hernández",category:"Salud y Belleza",subcategory:"Clínica dental",description:"Clínica dental.",whatsappDigits:"50364316612",whatsappDisplay:"6431-6612",hours:"Lunes a sábado 9:00 a. m. – 7:00 p. m., domingo 2:00 – 5:00 p. m.",address:"Calle 20 Poniente, Polígono 35A Casa 7",deliveryInfo:"",isHomeSeller:false,imageKey:"dental"},
+  {name:"Slimy Vet",category:"Salud y Belleza",subcategory:"Veterinaria",description:"Veterinaria.",whatsappDigits:"50369671720",whatsappDisplay:"6967-1720",hours:"Abierto todos los días",address:"Boulevard Bosques de la Paz 12",deliveryInfo:"",isHomeSeller:false,imageKey:"veterinaria"},
+  {name:"Ely Salón & Beauty Supply",category:"Salud y Belleza",subcategory:"Salón de belleza",description:"Salón de belleza y venta de productos y accesorios de belleza: tintes, limas, alicates, acetona, shampoo y más.",whatsappDigits:"50375113961",whatsappDisplay:"7511-3961",hours:"8:00 a. m. – 7:00 p. m.",address:"Calle 12 Poniente, casa #74",deliveryInfo:"Con servicio a domicilio",isHomeSeller:false,imageKey:"salon"},
+  {name:"Bamboo Salin",category:"Salud y Belleza",subcategory:"Salón y spa",description:"Salón de belleza y spa.",whatsappDigits:"",whatsappDisplay:"",hours:"",address:"Pasaje N 27 Ote",deliveryInfo:"",isHomeSeller:false,imageKey:"salon"},
+  {name:"KADIAZ Boutique",category:"Tiendas y abarrotes",subcategory:"Boutique de ropa",description:"Boutique de ropa de diseño propio: diseña, patrona y confecciona sus prendas. Atención mediante cita.",whatsappDigits:"50379549270",whatsappDisplay:"7954-9270",hours:"",address:"Calle 3 Oriente, casa 35",deliveryInfo:"",isHomeSeller:false,imageKey:"ropa"},
+  {name:"Venta de ropa (Calle 4 Poniente)",category:"Tiendas y abarrotes",subcategory:"Venta de ropa",description:"Venta de jeans para dama y caballero, blusas, vestidos y ropa interior. Hace envíos y acepta transferencias.",whatsappDigits:"50376633339",whatsappDisplay:"7663-3339",hours:"",address:"Calle 4 Poniente #26",deliveryInfo:"",isHomeSeller:false,imageKey:"ropa"}
 ];
 
-var CATEGORIES = ["Comida","Servicios","Salud","Belleza","Tiendas"];
+var CATEGORIES = ["Comida","Servicios","Salud y Belleza","Tiendas y abarrotes"];
 var currentCategory = "Comida";
 var searchTerm = "";
 
