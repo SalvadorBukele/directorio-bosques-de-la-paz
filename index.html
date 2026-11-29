@@ -853,7 +853,7 @@
     <div class="signup-head">
       <div>
         <h2 id="signupTitle">Registra tu negocio</h2>
-        <p>Completa el formulario y envíalo. Revisaremos tu negocio antes de publicarlo en el directorio; si tu negocio ya aparece, aquí también puedes pedir que corrijamos tus datos.</p>
+        <p>Completa y envía. Lo revisamos antes de publicar o actualizar.</p>
       </div>
       <button type="button" class="signup-close" id="closeSignup" aria-label="Cerrar el formulario de registro">✕</button>
     </div>
@@ -873,8 +873,6 @@
         </select>
       </div>
 
-      <div class="signup-msg ok" id="updateNote" hidden>Escribe el nombre de tu negocio <strong>exactamente como aparece en el directorio</strong>, para que podamos encontrar tu ficha y corregirla. En la descripción cuéntanos qué datos quieres cambiar.</div>
-
       <div class="field">
         <label for="reg-nombre">Nombre del negocio <span class="req" aria-hidden="true">*</span></label>
         <input type="text" id="reg-nombre" name="nombre" required maxlength="60" autocomplete="organization" placeholder="Ej.: Pupusería La Esquina" />
@@ -883,54 +881,32 @@
       </div>
 
       <div class="field">
-        <label for="reg-categoria">Categoría <span class="req" aria-hidden="true">*</span></label>
-        <select id="reg-categoria" name="categoria" required>
-          <option value="">Selecciona una categoría</option>
-          <option value="Comida">Comida</option>
-          <option value="Servicios">Servicios</option>
-          <option value="Salud">Salud</option>
-          <option value="Belleza">Belleza</option>
-          <option value="Tiendas">Tiendas</option>
-          <option value="Tiendas y abarrotes">Tiendas y abarrotes</option>
-          <option value="Otra">Otra</option>
-        </select>
-      </div>
-
-      <div class="field" id="otraWrap" hidden>
-        <label for="reg-categoria-otra">Escribe tu categoría <span class="req" aria-hidden="true">*</span></label>
-        <input type="text" id="reg-categoria-otra" name="categoria_otra" maxlength="30" placeholder="Ej.: Educación, Transporte, Mascotas…" />
-        <span class="hint"><span class="count" data-count-for="reg-categoria-otra">0</span>/30 caracteres</span>
-      </div>
-
-      <div class="field">
         <label for="reg-whatsapp">WhatsApp</label>
         <input type="tel" id="reg-whatsapp" name="whatsapp" autocomplete="tel" inputmode="numeric" maxlength="11" placeholder="Ej.: 77777777" />
-        <span class="hint">Solo números, de 8 a 11 dígitos (puedes incluir el 503). Es el número donde tus clientes te pedirán por WhatsApp. Si no tienes WhatsApp, marca la opción de abajo y tu ficha mostrará solo tu dirección, sin botón de WhatsApp.</span>
+        <span class="hint">Solo números, 8 a 11 dígitos (puedes incluir el 503).</span>
         <label class="check-row" for="reg-sin-whatsapp">
           <input type="checkbox" id="reg-sin-whatsapp" name="sin_whatsapp" />
           <span>No tengo WhatsApp (solo tienda física)</span>
         </label>
       </div>
 
-      <h3 class="form-section-title">Datos de contacto (no se publican)</h3>
+      <h3 class="form-section-title">Datos de contacto (no se publican — solo para contactarte sobre tu anuncio)</h3>
 
       <div class="field">
         <label for="reg-nombre-contacto">Nombre <span class="req" aria-hidden="true">*</span></label>
         <input type="text" id="reg-nombre-contacto" name="nombre_contacto" required maxlength="40" autocomplete="given-name" placeholder="Ej.: María" />
-        <span class="hint">Tu nombre, como persona de contacto del negocio. No se publicará en el directorio.</span>
       </div>
 
       <div class="field">
         <label for="reg-apellido-contacto">Apellido</label>
         <input type="text" id="reg-apellido-contacto" name="apellido_contacto" maxlength="40" autocomplete="family-name" placeholder="Ej.: Hernández" />
-        <span class="hint">Opcional. Tampoco se publicará.</span>
+        <span class="hint">Opcional.</span>
       </div>
 
       <div class="field">
         <label for="reg-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
         <input type="email" id="reg-email" name="email" required autocomplete="email" maxlength="120" placeholder="Ej.: minegocio@correo.com" />
-        <span class="hint">Obligatorio. Te escribiremos a este correo para avisarte cuando tu negocio esté publicado en el directorio.</span>
-        <span class="privacy-note">Tu correo NO se publicará en el sitio. Solo lo usamos para contactarte sobre tu anuncio y, en el futuro, avisarte de opciones para destacar tu negocio.</span>
+        <span class="hint">Obligatorio.</span>
       </div>
 
       <div class="field">
@@ -941,8 +917,9 @@
       </div>
 
       <div class="field">
-        <label for="reg-direccion">Dirección</label>
+        <label for="reg-direccion">Dirección (opcional)</label>
         <input type="text" id="reg-direccion" name="direccion" maxlength="80" placeholder="Calle, número de casa, Bosques de la Paz" />
+        <span class="hint">Opcional — solo si los clientes llegan a tu negocio.</span>
         <span class="hint"><span class="count" data-count-for="reg-direccion">0</span>/80 caracteres</span>
       </div>
 
@@ -950,7 +927,7 @@
         <label>Horario</label>
         <div class="sched" id="reg-horario-picker"></div>
         <button type="button" class="sched-copy" id="schedCopy">Copiar el horario del lunes a todos los días</button>
-        <span class="hint">Marca «Abierto» en los días que abres y elige la hora de apertura y cierre. Los días sin marcar quedan cerrados. Si no marcas ningún día, el horario queda vacío.</span>
+        <span class="hint">Marca los días que abres y elige la hora.</span>
       </div>
 
       <div class="field">
@@ -974,7 +951,7 @@
       <div class="field">
         <label for="reg-foto">Foto del negocio</label>
         <input type="file" id="reg-foto" name="foto" accept="image/jpeg,image/png,.jpg,.jpeg,.png" />
-        <span class="hint">Opcional. Sube una foto HORIZONTAL (apaisada, de lado, más ancha que alta). Las fotos verticales se recortan y no se ven bien. Una foto de tu comida, tu producto o tu local funciona mejor que un logo. JPG o PNG, máximo 2 MB.</span>
+        <span class="hint">Opcional. Sube una foto de tu teléfono, del tamaño que sea: la ajustamos automáticamente. Si puedes, que sea HORIZONTAL (apaisada, de lado, más ancha que alta); las verticales se recortan. Una foto de tu comida, producto o local se ve mejor que un logo.</span>
         <div class="signup-msg err" id="fotoErr" role="alert" hidden></div>
       </div>
 
@@ -1160,19 +1137,15 @@ render();
   var openBtn = document.getElementById("openSignup");
   var closeBtn = document.getElementById("closeSignup");
   var form = document.getElementById("signupForm");
-  var catSelect = document.getElementById("reg-categoria");
-  var otraWrap = document.getElementById("otraWrap");
-  var otraInput = document.getElementById("reg-categoria-otra");
   var okMsg = document.getElementById("signupOk");
   var errMsg = document.getElementById("signupErr");
   var submitBtn = document.getElementById("signupSubmit");
   var tipoSelect = document.getElementById("reg-tipo");
-  var updateNote = document.getElementById("updateNote");
+  var updateNote = null;
   var fotoErr = document.getElementById("fotoErr");
   var fotoInputEl = document.getElementById("reg-foto");
   var whatsappInput = document.getElementById("reg-whatsapp");
   var sinWhatsapp = document.getElementById("reg-sin-whatsapp");
-  var MAX_FOTO_BYTES = 2 * 1024 * 1024;
   if(!overlay || !form) return;
 
   function openSignup(businessName){
@@ -1207,21 +1180,8 @@ render();
     if(e.key === "Escape" && !overlay.hidden) closeSignup();
   });
 
-  catSelect.addEventListener("change", function(){
-    var isOtra = catSelect.value === "Otra";
-    otraWrap.hidden = !isOtra;
-    otraInput.required = isOtra;
-    if(isOtra) otraInput.focus();
-  });
-
-  if(tipoSelect && updateNote){
-    tipoSelect.addEventListener("change", function(){
-      updateNote.hidden = tipoSelect.value !== "actualizacion";
-    });
-  }
-
   // Contadores de caracteres para los campos con maxlength
-  var countedIds = ["reg-nombre","reg-categoria-otra","reg-descripcion","reg-direccion"];
+  var countedIds = ["reg-nombre","reg-descripcion","reg-direccion"];
   function updateCount(id){
     var input = document.getElementById(id);
     var span = form.querySelector('[data-count-for="'+id+'"]');
@@ -1347,12 +1307,53 @@ render();
 
   function fotoError(file){
     if(!file) return "";
-    if(file.size > MAX_FOTO_BYTES) return "Esa foto pesa más de 2 MB. Elige una foto más liviana (JPG o PNG) e inténtalo de nuevo.";
     var t = (file.type || "").toLowerCase();
     var n = (file.name || "").toLowerCase();
+    var isImage = t.indexOf("image/") === 0 || /\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/.test(n);
+    if(!isImage) return "Ese archivo no es una foto. Elige una imagen (JPG o PNG), por favor.";
     var isJpgPng = t === "image/jpeg" || t === "image/png" || /\.jpe?g$/.test(n) || /\.png$/.test(n);
-    if(!isJpgPng) return "La foto debe ser JPG o PNG. Elige una foto en ese formato, por favor.";
+    if(!isJpgPng && t && t.indexOf("image/") !== 0) return "La foto debe ser JPG o PNG. Elige una foto en ese formato, por favor.";
     return "";
+  }
+  // Redimensiona la foto en el navegador: lado más largo máximo 1600 px, JPEG calidad 0.82.
+  // Resuelve con un Blob JPEG si pudo procesarla, o null si no se pudo decodificar/procesar.
+  function resizePhoto(file){
+    return new Promise(function(resolve){
+      var url;
+      try{ url = URL.createObjectURL(file); }catch(e){ resolve(null); return; }
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if(!w || !h){ URL.revokeObjectURL(url); resolve(null); return; }
+          var maxSide = 1600;
+          var scale = Math.min(1, maxSide / Math.max(w, h));
+          var nw = Math.max(1, Math.round(w * scale));
+          var nh = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = nw;
+          canvas.height = nh;
+          var ctx = canvas.getContext("2d");
+          if(!ctx){ URL.revokeObjectURL(url); resolve(null); return; }
+          ctx.drawImage(img, 0, 0, nw, nh);
+          URL.revokeObjectURL(url);
+          if(canvas.toBlob){
+            canvas.toBlob(function(blob){ resolve(blob || null); }, "image/jpeg", 0.82);
+          } else {
+            resolve(null);
+          }
+        }catch(e){
+          try{ URL.revokeObjectURL(url); }catch(_e){}
+          resolve(null);
+        }
+      };
+      img.onerror = function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        resolve(null);
+      };
+      img.src = url;
+    });
   }
   if(fotoInputEl){
     fotoInputEl.addEventListener("change", function(){
@@ -1388,8 +1389,7 @@ render();
     var nombre = document.getElementById("reg-nombre").value.trim().slice(0, 60);
     var noWhatsapp = !!(sinWhatsapp && sinWhatsapp.checked);
     var whatsapp = noWhatsapp ? "" : document.getElementById("reg-whatsapp").value.replace(/\D/g, "").slice(0, 11);
-    var categoria = catSelect.value;
-    if(categoria === "Otra") categoria = otraInput.value.trim().slice(0, 30);
+    var categoria = "Por asignar";
     var emailInput = document.getElementById("reg-email");
     var email = emailInput ? emailInput.value.trim().slice(0, 120) : "";
     var nombreContactoInput = document.getElementById("reg-nombre-contacto");
@@ -1411,10 +1411,10 @@ render();
       errMsg.hidden = false;
       return;
     }
-    if(!nombre || !categoria || !delivery || !mesas || (!noWhatsapp && !whatsapp)){
+    if(!nombre || !delivery || !mesas || (!noWhatsapp && !whatsapp)){
       errMsg.textContent = noWhatsapp
-        ? "Faltan datos obligatorios: nombre del negocio, categoría, si haces entregas a domicilio y si tienes mesas para comer en el lugar."
-        : "Faltan datos obligatorios: nombre del negocio, categoría, WhatsApp, si haces entregas a domicilio y si tienes mesas para comer en el lugar. Si no tienes WhatsApp, marca «No tengo WhatsApp (solo tienda física)».";
+        ? "Faltan datos obligatorios: nombre del negocio, si haces entregas a domicilio y si tienes mesas para comer en el lugar."
+        : "Faltan datos obligatorios: nombre del negocio, WhatsApp, si haces entregas a domicilio y si tienes mesas para comer en el lugar. Si no tienes WhatsApp, marca «No tengo WhatsApp (solo tienda física)».";
       errMsg.hidden = false;
       return;
     }
@@ -1453,21 +1453,23 @@ render();
       errMsg.textContent = "No pudimos enviar tu registro. Revisa tu conexión e inténtalo de nuevo.";
       errMsg.hidden = false;
     }
-    function succeed(){
+    function succeed(photoFailed){
       submitBtn.disabled = false;
       submitBtn.textContent = "Enviar registro";
       form.reset();
       syncSched();
       if(whatsappInput) whatsappInput.disabled = false;
-      otraWrap.hidden = true;
-      otraInput.required = false;
-      if(updateNote) updateNote.hidden = true;
       if(fotoErr){ fotoErr.hidden = true; fotoErr.textContent = ""; }
       resetCounts();
+      if(photoFailed){
+        okMsg.textContent = "Recibimos tu registro, pero no pudimos subir tu foto. Puedes enviarla después por correo y la agregamos a tu ficha. Revisaremos tu negocio y lo publicaremos pronto.";
+      } else {
+        okMsg.textContent = "Recibimos tu registro. Revisaremos tu negocio y lo publicaremos pronto.";
+      }
       okMsg.hidden = false;
       okMsg.scrollIntoView({behavior:"smooth", block:"center"});
     }
-    function insertRegistro(fotoUrl){
+    function insertRegistro(fotoUrl, photoFailed){
       fetch(SUPABASE_URL + "/rest/v1/registros", {
         method: "POST",
         headers: {
@@ -1489,27 +1491,47 @@ render();
           foto_url: fotoUrl || null
         })
       }).then(function(res){
-        if(res.ok) succeed(); else fail();
-      }).catch(fail);
+        if(res.ok){ succeed(photoFailed); return; }
+        console.log("Registro: error al guardar, HTTP " + res.status);
+        try{ res.text().then(function(t){ if(t) console.log("Registro: respuesta " + t); }); }catch(e){}
+        fail();
+      }).catch(function(err){
+        console.log("Registro: error de red al guardar", err);
+        fail();
+      });
     }
 
     if(fotoFile){
-      var uniqueName = Date.now() + "-" + Math.random().toString(36).slice(2, 10) + "-" + sanitizeBase(nombre) + fileExtension(fotoFile.name);
-      fetch(SUPABASE_URL + "/storage/v1/object/fotos-negocios/" + encodeURIComponent(uniqueName), {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + SUPABASE_KEY,
-          "Content-Type": fotoFile.type || "application/octet-stream"
-        },
-        body: fotoFile
-      }).then(function(res){
-        if(!res.ok){ fail(); return; }
-        var publicUrl = SUPABASE_URL + "/storage/v1/object/public/fotos-negocios/" + encodeURIComponent(uniqueName);
-        insertRegistro(publicUrl);
-      }).catch(fail);
+      resizePhoto(fotoFile).then(function(processedBlob){
+        var isProcessed = !!processedBlob;
+        var uploadBody = isProcessed ? processedBlob : fotoFile;
+        var uploadType = isProcessed ? "image/jpeg" : (fotoFile.type || "application/octet-stream");
+        var ext = isProcessed ? ".jpg" : fileExtension(fotoFile.name);
+        var uniqueName = Date.now() + "-" + Math.random().toString(36).slice(2, 10) + "-" + sanitizeBase(nombre) + ext;
+        fetch(SUPABASE_URL + "/storage/v1/object/fotos-negocios/" + encodeURIComponent(uniqueName), {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Content-Type": uploadType
+          },
+          body: uploadBody
+        }).then(function(res){
+          if(!res.ok){
+            console.log("Foto: error al subir, HTTP " + res.status);
+            try{ res.text().then(function(t){ if(t) console.log("Foto: respuesta " + t); }); }catch(e){}
+            insertRegistro(null, true);
+            return;
+          }
+          var publicUrl = SUPABASE_URL + "/storage/v1/object/public/fotos-negocios/" + encodeURIComponent(uniqueName);
+          insertRegistro(publicUrl, false);
+        }).catch(function(err){
+          console.log("Foto: error de red al subir", err);
+          insertRegistro(null, true);
+        });
+      });
     } else {
-      insertRegistro(null);
+      insertRegistro(null, false);
     }
   });
 })();
