@@ -474,9 +474,7 @@ function cardHTML(b){
   return '<article class="card">'
     + '<div class="card-media"><img src="'+esc(img.src||"")+'" alt="'+esc(img.alt||b.name)+'" loading="lazy">'+(img.isReal ? '' : '<button type="button" class="photo-claim js-claim" data-name="'+esc(b.name)+'" aria-label="Reclamar el negocio '+esc(b.name)+'">¿Es tu negocio? Reclámalo</button>')+'</div>'
     + '<div class="card-body">'
-    + '<div class="tags"><span class="tag">'+esc(b.subcategory||b.category)+'</span>'
-    + (b.isHomeSeller ? '<span class="tag home">Emprendimiento · desde casa</span>' : '')
-    + '</div>'
+    + (b.isHomeSeller ? '<div class="tags"><span class="tag home">Emprendimiento · desde casa</span></div>' : '')
     + '<div class="card-title-row"><h3>'+esc(b.name)+'</h3></div>'
     + (b.description ? '<p class="desc">'+esc(b.description)+'</p>' : '')
     + '<ul class="details">'+details+'</ul>'
